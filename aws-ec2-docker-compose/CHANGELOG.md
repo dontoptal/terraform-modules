@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.2
+- The root EBS volume is now tagged `Name = "<prefix><name>-root<suffix>"`. Remove any external `aws_ec2_tag` resource for the root volume name, which otherwise flip-flops with the instance's `root_block_device` tags.
+- Updated aws-ec2 dependency to 1.6.2.
+
 ## 1.6.1
 - Fix: changing `root_volume_size` now forces instance replacement so the root filesystem grows on first boot.
 - Updated aws-ec2 dependency to 1.6.1.

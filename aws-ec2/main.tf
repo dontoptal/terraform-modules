@@ -120,10 +120,12 @@ resource "aws_instance" "instance" {
   user_data_replace_on_change = true
   user_data = local.setup_ec2_for_docker_compose_script
 
-  dynamic "root_block_device" {
-    for_each = var.root_volume_size != null ? [1] : []
-    content {
-      volume_size = var.root_volume_size
+  # Tags are set here, rather than with a separate aws_ec2_tag, because aws_instance
+  # manages root_block_device.tags and would otherwise strip externally added tags.
+  root_block_device {
+    volume_size = var.root_volume_size
+    tags = {
+      Name = "${var.prefix}${var.name}-root${var.suffix}"
     }
   }
 

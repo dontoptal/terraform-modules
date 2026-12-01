@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.6.2
+- The root EBS volume is now tagged `Name = "<prefix><name>-root<suffix>"` via `root_block_device.tags`. If you tag the root volume yourself with `aws_ec2_tag`, `aws_instance` strips the tag on every apply and Terraform flip-flops between the two; remove your `aws_ec2_tag` resource (the module now sets the same tag; if it has the same key and value there will be no diff).
+
 ## 1.6.1
 - Fix: changing `root_volume_size` now forces instance replacement. The AWS provider resizes root volumes in place, which left the AL2023 partition and filesystem at their original size; the new size is included in `user_data` so the existing `user_data_replace_on_change` behaviour recreates the instance and cloud-init grows the filesystem on first boot.
 
