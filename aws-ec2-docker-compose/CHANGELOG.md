@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.1
+- The root EBS volume is now tagged `Name = "<prefix><name>-root<suffix>"`. Remove any external `aws_ec2_tag` resource for the root volume name, which otherwise flip-flops with the instance's `root_block_device` tags.
+- Updated aws-ec2 dependency to 2.0.1.
+
 ## 2.0.0
 - **Breaking:** IPv6 is now enabled by default, passed through to the aws-ec2 module. The default `ingress_rules` catchall allows both IPv4 and IPv6; set `ipv6_enabled = false` for IPv4-only VPCs/subnets.
 - Add `ipv6_enabled` variable and `ec2_ipv6_addresses` output.

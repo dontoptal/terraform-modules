@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.0.1
+- The root EBS volume is now tagged `Name = "<prefix><name>-root<suffix>"` via `root_block_device.tags`. If you tag the root volume yourself with `aws_ec2_tag`, `aws_instance` strips the tag on every apply and Terraform flip-flops between the two; remove your `aws_ec2_tag` resource (the module now sets the same tag; if it has the same key and value there will be no diff).
+
 ## 2.0.0
 - **Breaking:** IPv6 is now enabled by default. The instance requests one IPv6 address, the security group allows `::/0` egress, and the default `ingress_rules` catchall allows both `0.0.0.0/0` and `::/0`. Set `ipv6_enabled = false` for IPv4-only VPCs/subnets.
 - Add `ipv6_enabled` variable and `ec2_ipv6_addresses` output.
